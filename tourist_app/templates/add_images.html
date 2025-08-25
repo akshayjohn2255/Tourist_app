@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Add Images for {{ destination.place_name }}</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="images" multiple class="form-control mb-2">
+        <button type="submit" class="btn btn-success">Upload</button>
+    </form>
+    <a href="{% url 'destination_detail' destination.pk %}" class="btn btn-secondary mt-2">Back</a>
+</div>
+{% endblock %}

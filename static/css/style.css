@@ -1,0 +1,11 @@
+/* Page background for homepage */
+.home-bg {
+  /* Full-page Kerala background (place an image at static/img/kerala.jpg) */
+  background: url('/static/img/kerala.jpg') center/cover no-repeat fixed;
+}
+
+/* Slight translucent backdrop for the search bar container on the home */
+.bg-overlay {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+}

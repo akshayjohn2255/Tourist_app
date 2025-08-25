@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Edit Destination</h3>
+<form method="post" enctype="multipart/form-data" class="card p-3 shadow-sm">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <label class="form-label">Add More Images (optional)</label>
+  <input type="file" name="images" multiple class="form-control mb-3">
+
+  <button type="submit" class="btn btn-primary">Update</button>
+  <a href="{% url 'destination_detail' destination.pk %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

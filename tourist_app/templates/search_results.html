@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Search Results for "{{ query }}"</h2>
+
+  {% if results %}
+    <div class="row">
+      {% for destination in results %}
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100">
+            {% if destination.destinationimage_set.first %}
+              <img src="{{ destination.destinationimage_set.first.image.url }}" 
+                   class="card-img-top" alt="{{ destination.place_name }}">
+            {% else %}
+              <img src="https://via.placeholder.com/400x250?text=No+Image" 
+                   class="card-img-top" alt="No image">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ destination.place_name }}</h5>
+              <p class="card-text">
+                <strong>Location:</strong> {{ destination.state }}, {{ destination.district }} <br>
+                <strong>Weather:</strong> {{ destination.weather|default:"N/A" }}
+              </p>
+              <a href="{% url 'destination_detail' destination.pk %}" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-warning">
+      No destinations found matching "<strong>{{ query }}</strong>".
+    </div>
+  {% endif %}
+
+  <a href="{% url 'destination_list' %}" class="btn btn-secondary mt-3">Back to Home</a>
+</div>
+{% endblock %}

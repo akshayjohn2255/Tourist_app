@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ destination.place_name }}</h2>
+    <p><strong>Weather:</strong> {{ destination.weather }}</p>
+    <p><strong>Location:</strong> {{ destination.state }}, {{ destination.district }}</p>
+    <p><strong>Description:</strong> {{ destination.description }}</p>
+    <p><a href="{{ destination.google_map_link }}" target="_blank">View on Google Maps</a></p>
+
+    <h4 class="mt-4">Images</h4>
+    {% if destination.images.all %}
+        <div class="row">
+            {% for img in destination.images.all %}
+            <div class="col-md-4 mb-3">
+                <img src="{{ img.image.url }}" class="img-fluid rounded shadow" alt="{{ destination.place_name }}">
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No images uploaded for this destination yet.</p>
+    {% endif %}
+
+    <a href="{% url 'destination_list' %}" class="btn btn-secondary mt-3">Back to List</a>
+</div>
+{% endblock %}

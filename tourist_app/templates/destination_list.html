@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="bg-overlay card border-0 mb-4 p-3">
+  <form method="get" class="d-flex gap-2">
+    <input type="text" class="form-control" name="search" value="{{ search }}" placeholder="Search places...">
+    <button class="btn btn-primary">Search</button>
+  </form>
+</div>
+
+{% if destinations %}
+  <div class="row g-3">
+    {% for d in destinations %}
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          {% with first=d.images.first %}
+            {% if first %}
+              <img src="{{ first.image.url }}" class="card-img-top" style="height:200px; object-fit:cover;">
+            {% else %}
+              <div class="card-img-top d-flex align-items-center justify-content-center bg-light" style="height:200px;">
+                <span class="text-muted">No Image</span>
+              </div>
+            {% endif %}
+          {% endwith %}
+          <div class="card-body">
+            <h5 class="card-title mb-1">
+              <a href="{% url 'destination_detail' d.pk %}">{{ d.place_name }}</a>
+            </h5>
+            <p class="mb-1"><small>{{ d.state }}, {{ d.district }}</small></p>
+            <p class="text-muted mb-0">{{ d.weather }}</p>
+          </div>
+          <div class="card-footer bg-white d-flex justify-content-between">
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'destination_detail' d.pk %}">View</a>
+            <a class="btn btn-sm btn-outline-success" href="{% url 'add_images' d.pk %}">Add Images</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <nav class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% if destinations.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ destinations.previous_page_number }}&search={{ search }}">Previous</a></li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+      {% endif %}
+
+      <li class="page-item disabled">
+        <span class="page-link">Page {{ destinations.number }} of {{ destinations.paginator.num_pages }}</span>
+      </li>
+
+      {% if destinations.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ destinations.next_page_number }}&search={{ search }}">Next</a></li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% else %}
+  <div class="alert alert-info">No destinations yet. Be the first to add one!</div>
+{% endif %}
+
+{% endblock %}
